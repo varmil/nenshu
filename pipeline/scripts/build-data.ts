@@ -68,10 +68,13 @@ const ANALYSES_JSON_GZIP_LIMIT_BYTES = 2600 * 1024;
 // 実測の 1.2 倍に置く。**クライアントへは送らない**——`/company/[id]` がビルド時に
 // 1社ぶんを抜くだけ。
 const FILINGS_JSON_GZIP_LIMIT_BYTES = 20 * 1024;
-// 1,862社ぶんの給与の決定方針の原文（C19・#852）。実測 gzip 582.2KB（raw 2.57MB）の約1.2倍に置く。
-// **上限は気づくための線**で、`summaries.json`・`analyses.json` と同じく `/company/[id]` の
-// ビルド時に読まれて HTML になるだけ（`/` からは読まない・Worker バンドルにも入らない）。
-const PAY_POLICIES_JSON_GZIP_LIMIT_BYTES = 700 * 1024;
+// 給与の決定方針の原文（C19・#852）。1,862社で gzip 582.2KB（raw 2.57MB）、2,226社で 700.7KB
+// （2026-12-29・毎日の更新で本文のある社数が増えて、最初の上限 700KB に届いた）。**上限は気づくための線**で、
+// `summaries.json`・`analyses.json` と同じく `/company/[id]` のビルド時に読まれて HTML になるだけ
+// （`/` からは読まない・Worker バンドルにも入らない）。1社あたり約 0.31KB なので、**掲載3,001社の
+// 全部に本文があっても約 945KB。その 1.2 倍に置く。** 社数が増えるたびに日次の更新が落ちないように、
+// 実測の 1.2 倍ではなく**全社に本文があった場合**の 1.2 倍にした。
+const PAY_POLICIES_JSON_GZIP_LIMIT_BYTES = 1150 * 1024;
 const AGE_POINTS = [22, 27, 32, 37, 42, 47, 52, 57, 62, 67];
 
 /** 決算期の幅の上限（か月）。`fiscalPeriodRange` のガード。値は `refresh/thresholds.json` */
